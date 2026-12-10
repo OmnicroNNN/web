@@ -1,0 +1,292 @@
+@media (max-width: 860px) {
+    .ct-hero {
+        padding-bottom: 40px;
+    }
+
+    .ct-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+        margin-bottom: 90px;
+    }
+
+    .ct-mail {
+        font-size: 16px;
+    }
+
+    .ct-social a {
+        font-size: 18px;
+    }
+
+    .ct-form.sent .ct-send svg {
+        transform: translate(120px, -90px) rotate(25deg);
+    }
+}
+
+@media (max-width: 420px) {
+    .ct-hero h1 {
+        font-size: clamp(34px, 10.5vw, 60px);
+    }
+}
+
+.ct-hero {
+    padding: 50px 0 70px;
+}
+
+.ct-hero h1 {
+    margin-top: 20px;
+    font-size: clamp(54px, 10vw, 160px);
+    font-weight: 700;
+    line-height: 0.92;
+    text-transform: uppercase;
+}
+
+.ct-line {
+    display: block;
+    overflow: hidden;
+}
+
+.ct-line span {
+    display: block;
+    transform: translateY(110%);
+    transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ct-hero.in .ct-line span {
+    transform: none;
+}
+
+.ct-hero.in .ct-line:nth-child(2) span {
+    transition-delay: 0.15s;
+}
+
+.ct-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    margin-bottom: 160px;
+}
+
+.ct-label {
+    margin-bottom: 14px;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #8f8c9c;
+}
+
+.ct-who {
+    margin-bottom: 34px;
+    font-size: 20px;
+}
+
+.ct-mail {
+    position: relative;
+    padding: 0 0 8px;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: clamp(18px, 2.1vw, 30px);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.ct-mail:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #b9a6ff, #7c63cf);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ct-mail:hover:after {
+    transform: scaleX(0.35);
+}
+
+.ct-mail small {
+    display: block;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: #8f8c9c;
+}
+
+.ct-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 40px;
+    padding: 14px 28px;
+    border-radius: 40px;
+    background: #7c63cf;
+    font-size: 14px;
+    opacity: 0;
+    transform: translate(-50%, 30px);
+    transition: opacity 0.4s, transform 0.4s;
+    pointer-events: none;
+    z-index: 60;
+}
+
+.ct-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.ct-social {
+    margin-top: 60px;
+    border-bottom: 1px solid #34323f;
+}
+
+.ct-social a {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    padding: 22px 6px;
+    border-top: 1px solid #34323f;
+    font-size: 22px;
+    transition: padding 0.4s, color 0.4s;
+}
+
+.ct-social a:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #7c63cf;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ct-social a:hover {
+    padding-left: 22px;
+    padding-right: 22px;
+}
+
+.ct-social a:hover:before {
+    transform: scaleY(1);
+}
+
+.ct-social a span {
+    transition: transform 0.4s;
+}
+
+.ct-social a:hover span {
+    transform: translate(6px, -6px);
+}
+
+.ct-form {
+    position: relative;
+    display: block;
+}
+
+.ct-field {
+    position: relative;
+    margin-bottom: 38px;
+}
+
+.ct-field input,
+.ct-field textarea {
+    width: 100%;
+    padding: 24px 0 12px;
+    border: 0;
+    border-bottom: 1px solid #4a4758;
+    outline: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: 18px;
+    resize: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.ct-field label {
+    position: absolute;
+    left: 0;
+    top: 24px;
+    font-size: 17px;
+    color: #8f8c9c;
+    pointer-events: none;
+    transition: top 0.3s, font-size 0.3s, color 0.3s;
+}
+
+.ct-field input:focus+label,
+.ct-field textarea:focus+label,
+.ct-field input:not(:placeholder-shown)+label,
+.ct-field textarea:not(:placeholder-shown)+label {
+    top: 0;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: #b9a6ff;
+}
+
+.ct-field:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #b9a6ff, #7c63cf);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ct-field:focus-within:after {
+    transform: scaleX(1);
+}
+
+.ct-send {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 40px;
+    border: 0;
+    border-radius: 50px;
+    background: #7c63cf;
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 14px 34px rgba(124, 99, 207, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.ct-send:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(124, 99, 207, 0.65);
+}
+
+.ct-send svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 1s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.8s;
+}
+
+.ct-form.sent .ct-send svg {
+    transform: translate(240px, -140px) rotate(25deg);
+    opacity: 0;
+}
+
+.ct-note {
+    min-height: 26px;
+    margin-top: 22px;
+    font-size: 15px;
+    color: #b9a6ff;
+}

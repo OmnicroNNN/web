@@ -1,0 +1,51 @@
+.hero {
+    min-height: 760px;
+    height: 88vh;
+    background-size: cover;
+    background-position: center 30%;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 150px;
+}
+
+.hero:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(27, 26, 34, .55), rgba(27, 26, 34, .35) 40%, var(--bg));
+}
+
+.hero .wrap {
+    position: relative;
+}
+
+.kicker {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.outline {
+    font-size: clamp(56px, 9vw, 100px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, .75);
+    margin-bottom: 34px;
+}
+
+@media (max-width: 860px) {
+    .hero {
+        min-height: 560px;
+        height: 80vh;
+        padding-bottom: 120px;
+    }
+
+    .kicker {
+        font-size: 24px;
+    }
+
+    .outline {
+        margin-bottom: 24px;
+    }
+}

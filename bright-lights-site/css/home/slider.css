@@ -1,0 +1,116 @@
+.tours {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: min(1180px, 100% - 20px);
+    margin: 150px auto 0;
+}
+
+.arr {
+    width: 26px;
+    height: 26px;
+    border: 1px solid #777;
+    background: none;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    flex: none;
+}
+
+.arr:hover {
+    border-color: var(--pu);
+    color: var(--pu);
+}
+
+.slider {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    flex: 1;
+}
+
+.slider::-webkit-scrollbar {
+    display: none;
+}
+
+.slider article {
+    flex: 0 0 calc((100% - 24px)/3);
+    scroll-snap-align: start;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.slider img {
+    aspect-ratio: 1.5;
+    object-fit: cover;
+    width: 100%;
+}
+
+.slider div {
+    padding: 16px;
+    flex: 1;
+}
+
+.slider small {
+    font-weight: 700;
+    font-size: 10px;
+    color: #999;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.slider h3 {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.slider footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    font-size: 10px;
+    font-weight: 700;
+    padding-left: 16px;
+}
+
+.slider time {
+    align-self: center;
+}
+
+.slider footer a {
+    background: var(--pu);
+    padding: 12px 28px;
+    border-radius: 12px 0 0 0;
+    font-size: 10px;
+    text-transform: lowercase;
+}
+
+.slider footer a:hover {
+    background: var(--pu2);
+}
+
+.arr.off {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+@media (max-width: 860px) {
+    .tours {
+        width: 100%;
+        padding-left: 16px;
+        margin-top: 90px;
+    }
+
+    .arr {
+        display: none;
+    }
+
+    .slider article {
+        flex-basis: 78%;
+    }
+}

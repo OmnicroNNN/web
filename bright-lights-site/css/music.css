@@ -1,0 +1,197 @@
+@keyframes sp {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+.shelf {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 60px 40px;
+    margin-top: 50px;
+}
+
+.album {
+    position: relative;
+    transition: opacity 0.4s, filter 0.4s;
+}
+
+.album.open {
+    z-index: 5;
+}
+
+.shelf.dim .album:not(.open) {
+    opacity: 0.4;
+    filter: brightness(0.6);
+}
+
+.sleeve {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.15s;
+    --mx: 50%;
+    --my: 50%;
+}
+
+.sleeve img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sleeve.on .glare {
+    opacity: 1;
+}
+
+.album h3 {
+    margin-top: 14px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.album p {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #aaa;
+}
+
+.vinyl {
+    position: absolute;
+    z-index: 0;
+    top: 3%;
+    left: 3%;
+    width: 94%;
+    aspect-ratio: 1;
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.coin {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.coin:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background: conic-gradient(from 30deg, transparent, rgba(255, 255, 255, 0.2), transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15), transparent 75%);
+}
+
+.album.playing .coin {
+    animation: wobble 2.4s ease-in-out infinite alternate;
+}
+
+.vinyl-spin {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: repeating-radial-gradient(circle, #0c0c10 0 2px, #1b1b23 3px 4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.album.playing .vinyl-spin {
+    animation: sp 3s linear infinite;
+}
+
+.label {
+    width: 34%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    border: 3px solid var(--pu2);
+}
+
+.vplay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(27, 26, 34, 0.88);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.2s;
+}
+
+.vplay:hover {
+    transform: scale(1.12);
+}
+
+.vplay:before {
+    content: "";
+    position: absolute;
+    inset: 14px 13px 14px 17px;
+    background: #fff;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.album.playing .vplay:before {
+    inset: 14px;
+    background: linear-gradient(90deg, #fff 0 35%, transparent 35% 65%, #fff 65% 100%);
+    clip-path: none;
+}
+
+.album:hover .vinyl {
+    transform: translateX(14%);
+}
+
+.album:nth-child(4n):hover .vinyl {
+    transform: translateX(-14%);
+}
+
+.album.open .vinyl,
+.album.open:hover .vinyl {
+    transform: translateX(58%);
+}
+
+.album:nth-child(4n).open .vinyl,
+.album:nth-child(4n).open:hover .vinyl {
+    transform: translateX(-58%);
+}
+
+.album.open .vplay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (max-width: 860px) {
+    .shelf {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 22px;
+    }
+
+    .album:nth-child(odd):hover .vinyl {
+        transform: translateX(14%);
+    }
+
+    .album:nth-child(even):hover .vinyl {
+        transform: translateX(-14%);
+    }
+
+    .album:nth-child(odd).open .vinyl,
+    .album:nth-child(odd).open:hover .vinyl {
+        transform: translateX(58%);
+    }
+
+    .album:nth-child(even).open .vinyl,
+    .album:nth-child(even).open:hover .vinyl {
+        transform: translateX(-58%);
+    }
+}

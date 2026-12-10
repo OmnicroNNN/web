@@ -1,0 +1,107 @@
+.nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    padding: 18px 20px;
+    transition: .3s;
+}
+
+.nav.solid {
+    background: rgba(27, 26, 34, .95);
+    backdrop-filter: blur(8px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brand img {
+    height: 36px;
+    width: auto;
+}
+
+.nav nav {
+    display: flex;
+    gap: 34px;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.nav nav a:hover {
+    color: var(--pu);
+}
+
+.burger {
+    display: none;
+    background: none;
+    border: 0;
+    width: 32px;
+    height: 32px;
+    position: relative;
+}
+
+.burger span {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    height: 2px;
+    background: #fff;
+    transition: .3s;
+}
+
+.burger span:first-child {
+    top: 11px;
+}
+
+.burger span:last-child {
+    top: 19px;
+}
+
+
+.nav.open .burger span:first-child {
+    top: 15px;
+    transform: rotate(45deg);
+}
+
+.nav.open .burger span:last-child {
+    top: 15px;
+    transform: rotate(-45deg);
+}
+
+@media (max-width: 860px) {
+    .nav {
+        justify-content: space-between;
+        padding: 14px 16px;
+    }
+
+    .nav.open {
+        background: var(--bg);
+    }
+
+    .burger {
+        display: block;
+    }
+
+    .nav nav {
+        position: fixed;
+        inset: 64px 0 auto;
+        background: var(--bg);
+        flex-direction: column;
+        align-items: center;
+        padding: 24px;
+        gap: 22px;
+        font-size: 16px;
+        transform: translateY(-130%);
+        transition: .3s;
+    }
+
+    .nav.open nav {
+        transform: none;
+    }
+}

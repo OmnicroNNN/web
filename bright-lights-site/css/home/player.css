@@ -1,0 +1,139 @@
+.player {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.play {
+    width: 22px;
+    height: 22px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    flex: none;
+    position: relative;
+}
+
+.play:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    clip-path: polygon(15% 5%, 95% 50%, 15% 95%);
+}
+
+.play.on:before {
+    clip-path: polygon(10% 5%, 38% 5%, 38% 95%, 10% 95%);
+}
+
+.play.on:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    clip-path: polygon(62% 5%, 90% 5%, 90% 95%, 62% 95%);
+}
+
+.bar {
+    flex: 1;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.bar:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, .8);
+}
+
+.bar i {
+    position: absolute;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: var(--pu);
+    pointer-events: none;
+}
+
+.bar i:after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: -8px;
+    width: 2px;
+    height: 19px;
+    background: #fff;
+}
+
+.time {
+    font-size: 12px;
+    font-weight: 500;
+    min-width: 92px;
+    text-align: right;
+}
+
+.wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+}
+
+.wave s {
+    display: block;
+    width: 2px;
+    height: 28px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.35);
+    transform: scaleY(0.12);
+}
+
+.wave s.done {
+    background: var(--pu);
+}
+
+.player.live .wave {
+    opacity: 1;
+}
+
+.player.live .wave s {
+    animation: jump 0.5s ease-in-out infinite alternate;
+}
+
+.player.live .bar i {
+    box-shadow: 0 0 12px var(--pu);
+}
+
+.player.live .bar i:after {
+    box-shadow: 0 0 12px #fff;
+}
+
+@keyframes jump {
+    to {
+        transform: scaleY(var(--h));
+    }
+}
+
+@media (max-width: 860px) {
+    .player {
+        gap: 12px;
+    }
+
+    .time {
+        min-width: 0;
+        font-size: 11px;
+    }
+}
